@@ -211,3 +211,20 @@ node --test tests/session-timer.mjs tests/session-cleanup.mjs tests/session-rule
 ```
 
 ルール検証は `demo-sharetto-default-rtdb` 名前空間を使用します。タイマーと削除処理のテストはエミュレーターなしでも実行できます。
+
+### 端末互換性の確認（QR・ファイル選択）
+
+QR生成ライブラリ（qrcode-generator 1.4.4、MIT）は `public/vendor/qrcode.js` に同梱しています。QR生成時のCDN接続は不要です。ファイル選択欄は標準のファイル入力を直接操作する構造にし、Androidでの非表示入力への疑似クリックと親へのクリックの再伝播を避けています。ファイル種別は制限せず、写真・動画・その他のファイルを複数選択できます。
+
+```bash
+node --test tests/qr-display.mjs tests/session-timer.mjs tests/session-cleanup.mjs tests/i18n.mjs
+```
+
+公開反映前後に次を実機で確認してください。
+
+- WindowsのEdge・Chromeを複数台で開き、それぞれ別のQRコードと参加コードが表示されること。
+- AndroidのChromeでQRから参加し、選択欄の文字部分・余白をタップしてファイル選択が1回だけ開くこと。写真と一般ファイルの選択・キャンセル・再選択・送信を確認すること。
+- iPhoneのSafariでも同じ操作と複数選択・送信ができること。
+- PCでTabキーからファイル選択欄へ移動でき、フォーカス枠とキーボードでの選択が使えること。
+
+実機での事象の再現・解消確認と、公開デプロイは別途必要です。

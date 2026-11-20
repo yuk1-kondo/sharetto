@@ -93,3 +93,8 @@ body.sharetto-app::before {content:"";position:fixed;inset:0;z-index:-1;pointer-
 @media (max-width:700px) {.app-header {gap:14px;flex-wrap:wrap}.app-header nav {gap:16px;flex-wrap:wrap}.app-brand span {display:none}.page-language {padding:10px 20px 0}.app-header .language-switch {margin-left:auto}}
 html[lang="en"] .app-brand {text-transform:uppercase;letter-spacing:.08em}
 html[lang="en"] .app-brand span {display:none}
+
+/* Keep file selection native on Android, iOS and desktop browsers. */
+.upload-area {position:relative}
+.upload-area .file-input {display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.upload-area:focus-within {outline:2px solid currentColor;outline-offset:4px}

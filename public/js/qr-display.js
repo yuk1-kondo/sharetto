@@ -1,3 +1,5 @@
+import qrcode from '../vendor/qrcode.js';
+
 /**
  * QRコードを指定要素に描画する。
  * @param {HTMLElement} element

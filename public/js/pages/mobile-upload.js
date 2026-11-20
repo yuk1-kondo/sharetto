@@ -443,8 +443,7 @@ async function uploadFile() {
   }
 }
 
-uploadArea.addEventListener('click', () => fileInput.click());
-uploadArea.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+// The native file input covers the selection area; touch and keyboard activate it directly.
 uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
 uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
 uploadArea.addEventListener('drop', (e) => {
